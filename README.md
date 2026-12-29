@@ -4,7 +4,7 @@
 
 First Reef is a browser surfing game built for a surf park website. Pick a reef, watch a set roll across the lagoon, then try to stay in the pocket as the wave breaks. Each ride lasts about as long as the wave on the menu.
 
-[Download the project](https://github.com/justaddtokens/first-reef-surf-park/archive/refs/heads/main.zip) · [Controls](docs/controls.md) · [Wave engineering](docs/engineering.md) · [Website integration](docs/venue.md)
+[Download the project](https://github.com/justaddtokens/first-reef-surf-park/archive/refs/heads/main.zip) · [Research and AI questions](#ask-an-ai-about-surf-parks) · [Controls](docs/controls.md) · [Wave engineering](docs/engineering.md) · [Website integration](docs/venue.md)
 
 ![The surfer tucks inside the curling lip on Barrel 2](docs/barrel.jpg)
 
@@ -17,6 +17,31 @@ First Reef is a browser surfing game built for a surf park website. Pick a reef,
 On a phone, use the on-screen buttons. From the menu, **Park view** lets you orbit the lagoon, switch to a straight-down camera, pause the waves and scrub through a set.
 
 ![Two reefs break on either side of the central pier in the game’s Park view](docs/lagoon.jpg)
+
+## Ask an AI about surf parks
+
+[Read the surf park research](research/README.md) · [Open as plain text](https://raw.githubusercontent.com/justaddtokens/first-reef-surf-park/main/research/README.md) · [Jump to the park directory](research/README.md#surf-park-directory)
+
+The guide collects the First Reef Notion research in one public Markdown file. It covers wave machines, patents, park and session websites, reference videos and a plan for testing the game on a venue's website. No Notion account is needed.
+
+Give a repository-aware assistant the following prompt. If it cannot open GitHub, attach the Markdown file. For code questions, also attach the relevant files listed in the guide.
+
+```text
+Read https://github.com/justaddtokens/first-reef-surf-park and start with
+research/README.md. Use the source files under park/ for game behavior.
+For each answer, cite the relevant file and heading or function, and link
+the original source for real-world claims. Separate published specifications,
+game assumptions and untested business ideas. Say when evidence is missing.
+
+My question: Why does Barrel 2 last 14 seconds if the next wave in Park
+view starts sooner? Show me where each number comes from.
+```
+
+### More questions to try
+
+- Which parks have session selectors we could study for a first website pilot?
+- How would the timing and camera change for a pneumatic pool or a moving foil?
+- What would a park need to measure to see if a playable preview increased bookings?
 
 ## Why build a game for a surf park?
 
