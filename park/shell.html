@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>First Reef • Surf park concept</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#06232d;color:white;font-family:Arial,Helvetica,sans-serif;user-select:none;--lime:#e0ff58;--cyan:#6cf5e7;--ink:#082635;--glass:#0924359c;--edge:clamp(16px,3.8vw,68px)}
+button{appearance:none;cursor:pointer;font:inherit;font-size:14px;font-weight:700;color:inherit;border:1px solid #ffffff56;background:var(--glass);border-radius:40px;padding:12px 18px;touch-action:manipulation;white-space:nowrap;transition:background .16s,transform .16s}
+button:hover,button.on,button:active{background:#f5fff9;color:var(--ink)}button:active{transform:scale(.965)}button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}button svg{width:19px;height:19px;vertical-align:middle}
+[hidden]{display:none!important}#scene,main,main:before,#veil{position:absolute;inset:0;width:100%;height:100%}
+#scene{display:block}main:before,#veil{content:"";pointer-events:none}
+main:before{background:linear-gradient(#00182d74,transparent 23%,transparent 71%,#001c3077)}
+#veil{background:linear-gradient(84deg,#021f30ec 0%,#05243699 23%,transparent 59%),linear-gradient(0deg,#01192482,transparent 44%)}
+header,#status,footer,.row,.stats,.brand,.nav,.opts{display:flex;align-items:center;gap:10px}
+header{position:absolute;top:clamp(15px,4vh,44px);left:var(--edge);right:var(--edge);justify-content:space-between;z-index:2}
+.brand{padding:0;background:none;border:0;font-weight:900;font-size:25px;letter-spacing:-1.3px;font-style:italic}.brand svg{width:46px;height:36px}.brand:hover{color:var(--lime);background:none}
+.round{padding:0;width:43px;height:43px;display:grid;place-items:center}#camera svg{margin-right:7px}
+#menu,#end{position:absolute;left:var(--edge);bottom:10vh;max-width:min(460px,45vw)}
+.over{font-weight:800;font-size:11px;letter-spacing:2.2px;text-transform:uppercase}.over em{font-style:normal;color:var(--lime)}
+#choice{margin-bottom:21px;border-bottom:1px solid #ffffff44;display:flex;gap:24px}
+#choice button{padding:10px 0 12px;background:none;border:none;border-bottom:3px solid transparent;border-radius:0;color:#daedf1}
+#choice .on,#choice button:hover{color:var(--lime);border-color:currentColor}
+h1{margin:0 0 14px -4px;font-size:clamp(54px,6.9vw,116px);font-weight:1000;font-style:italic;letter-spacing:-.075em;line-height:1;text-shadow:0 4px 26px #012a3322}
+p{margin:12px 0 23px;font-size:16px;line-height:1.45;max-width:420px;color:#f2fdff}
+.stats{gap:30px;margin-top:22px}.stats b{display:block;font-size:24px;font-weight:700;letter-spacing:-1px;font-variant-numeric:tabular-nums}.stats span,.sub{color:#cae1e7;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.55px;white-space:nowrap}
+.opts{margin:21px 0;gap:4px}.opts button{border-radius:8px;font-size:13px;padding:11px 18px}.opts .on{background:#ffffffed;border-color:transparent}
+.action{font-size:16px;color:var(--ink);background:var(--lime);border:0;padding:17px 27px}.action:hover{background:#fff}.action svg{margin-left:14px}
+.ghost{padding:15px 22px}
+#study{position:absolute;bottom:8vh;right:var(--edge);width:258px;border-radius:16px;border:1px solid #ffffff42;background:#052033ce;backdrop-filter:blur(18px);padding:17px}
+#study .row,#lab .row{justify-content:space-between}#study svg{margin-left:6px;width:16px;height:16px}
+#study button{background:none;border:0;padding:0;font-size:12px;color:var(--lime)}
+#study canvas,#lab canvas{display:block;width:100%;height:auto}#study canvas{margin:7px 0}
+#status{position:absolute;top:18%;left:var(--edge);flex-direction:column;align-items:flex-start;gap:4px;text-shadow:0 2px 6px #00212d;isolation:isolate}
+#status:before{content:"";position:absolute;inset:-32px -54px -22px -80px;background:radial-gradient(ellipse at 30% 46%,#001c319c,transparent 73%);z-index:-1;pointer-events:none}
+#number{font-size:46px;line-height:1;letter-spacing:-2px;font-weight:900;font-style:italic}
+#tip{font-size:18px;font-weight:bold;color:var(--lime);text-shadow:0 1px 5px #002938,0 0 11px #052b3e;max-width:290px}
+#timeline{position:absolute;left:50%;transform:translateX(-50%);top:5.2vh;width:27vw;text-align:center;text-shadow:0 2px 5px #0b3949}
+.meter{height:4px;background:#fff6;width:100%;margin-top:10px;overflow:hidden;border-radius:8px}.meter i{display:block;height:100%;background:var(--lime)}
+footer{position:absolute;bottom:5vh;left:var(--edge);right:var(--edge);justify-content:space-between}
+#inputs{display:flex;gap:6px}#inputs button{font-size:12px;border-radius:9px;padding:10px 12px;touch-action:none}
+kbd{font-family:inherit;background:#c5e1ee26;border:1px solid #e3ffff71;border-radius:5px;padding:4px 6px;margin-right:5px}
+#pauseBox,#lab,#load{position:absolute;inset:0;background:#031d2cac;display:grid;place-items:center;z-index:5;backdrop-filter:blur(14px);padding:14px}
+#load{background:#082634}
+#lab{overflow:auto;user-select:text}article{background:#072432;padding:clamp(17px,3vw,38px);width:min(820px,94vw);border-radius:24px;box-shadow:0 30px 110px #00162080;border:1px solid #ffffff38}
+h2{font-size:32px;letter-spacing:-1.3px;line-height:1.06;margin:14px 0}#lab p{font-size:14px;max-width:none;margin:6px 0 16px}
+#scope{border-top:1px solid #ffffff35;border-bottom:1px solid #ffffff35;margin:13px 0;padding:6px 0}
+#seek{width:100%;accent-color:var(--lime);cursor:ew-resize}#phase{font-size:14px;font-weight:700}
+#end h1{font-size:clamp(46px,5.3vw,86px);margin-top:14px}
+#visit{display:block;color:var(--lime);margin:17px 0;font-size:14px;text-decoration:none;font-weight:bold}
+@media(max-width:950px){#study{width:225px}.nav,.row{gap:6px}.nav button span{display:none}#camera{padding:11px}#camera svg{margin:0}#menu,#end{max-width:54vw}.stats{gap:22px}#inputs button{padding:11px 8px}#inputs kbd{display:none}}
+@media(max-width:700px) and (orientation:portrait){
+ #veil{background:linear-gradient(0deg,#031d2cfd 0%,#021d2bc7 37%,transparent 68%)}.brand{font-size:20px;gap:6px}.brand svg{width:36px}
+ .nav button,.round{width:37px;height:37px;padding:0;display:grid;place-items:center}.nav{gap:5px}
+ #menu,#end{max-width:none;width:auto;right:var(--edge);bottom:max(24px,4vh)}
+ h1{font-size:clamp(43px,7vh,76px);margin:0}
+ #study{display:none}#choice{margin:0 0 10px;gap:20px}#choice button{font-size:13px;padding:8px 0}
+ p{font-size:14px;margin:8px 0 15px}.stats{gap:24px;margin-top:10px}.stats b{font-size:21px}.opts{margin:13px 0}
+ .action,.ghost{padding:14px 18px;font-size:14px}
+ #timeline{top:12%;width:80%}#status{top:19%}#tip{font-size:16px}#number{font-size:36px}
+ footer{flex-direction:column-reverse;bottom:max(24px,5vh);gap:16px}#inputs{width:100%;gap:5px}#inputs button{height:58px;flex:1;padding:8px 3px;font-size:12px}
+ #scope{margin:10px 0}#lab p{font-size:13px}h2{font-size:26px}
+}
+@media(max-height:610px) and (orientation:landscape){
+ header{top:12px}.brand{font-size:20px}.brand svg{height:29px;width:36px}
+ .nav button{height:36px;padding:7px 10px}
+ #menu,#end{bottom:5vh;max-width:55vw}
+ #choice{margin:0 0 8px}#choice button{padding:6px 0;font-size:12px}
+ h1,#end h1{font-size:clamp(33px,10vh,56px);margin:4px 0}
+ p{margin:4px 0 8px;font-size:13px}.stats{margin-top:4px;gap:20px}.stats b{font-size:18px}
+ .stats span{font-size:9px}.opts{margin:9px 0}.opts button{padding:8px 15px}
+ .action,.ghost{padding:10px 18px;font-size:13px}
+ #study{width:227px;padding:10px}#study .over{font-size:10px}#timeline{top:19%;width:26%}#status{top:23%}
+ #inputs button{padding:13px}#inputs kbd{display:none}
+}
+@media(max-width:850px) and (orientation:landscape){#study{display:none}}
+@media(max-height:347px){#menu p,#study{display:none}}
+#parkView{display:flex;align-items:center;justify-content:center;gap:7px;width:auto;background:#092638da;border-color:#ffffff8a;transition:transform .16s}
+#parkView:hover,#parkView.on{color:var(--ink);background:white}
+#parkLabel{display:inline}
+#orbit{position:absolute;inset:0;cursor:grab;touch-action:none}
+#orbit:active{cursor:grabbing}
+#beacon{pointer-events:none;position:absolute;width:22px;height:22px;border:2px solid var(--lime);border-radius:50%;box-shadow:0 0 0 1px #103b45ae,0 0 8px #0c2e41;transform:translate(-50%,-50%)}
+#beacon:before{content:"";display:block;height:5px;width:5px;background:var(--lime);border-radius:100%;margin:6.5px auto}
+#airBar,#airTools{position:absolute;display:flex;align-items:center;gap:4px;background:#052535eb;padding:6px;border-radius:30px;border:1px solid #d0faff52;box-shadow:0 6px 26px #01263838;backdrop-filter:blur(14px)}
+#airBar{left:50%;bottom:max(26px,4vh,env(safe-area-inset-bottom));transform:translateX(-50%);white-space:nowrap}
+#airSeek{position:absolute;top:100%;left:6%;width:88%;margin:0;height:22px;accent-color:var(--lime);cursor:ew-resize}
+#airTools{right:var(--edge);top:50%;transform:translateY(-50%);flex-direction:column}
+#airBar button,#airTools button{background:none;border:none;padding:0 14px;font-size:13px;height:42px}
+#airTools button,#airBar .round{width:42px;padding:0}
+#airTools button:hover,#airBar button:hover{background:#ffffff25;color:white}
+#airBar #airRide{background:var(--lime);color:var(--ink);padding:0 22px}
+#airBar .on,#airBar #airRide:hover{background:#fff;color:var(--ink)}
+#airBar .divider{height:24px;width:1px;background:#ffffff45;margin:0 4px}
+#airWave{display:flex;align-items:center;gap:2px}
+#airBar #slow{min-width:63px;padding:0 7px}
+#airBar #angle{min-width:90px}
+#airHint{position:absolute;left:var(--edge);bottom:max(33px,5vh);font-size:13px;font-weight:700;text-shadow:0 1px 6px #012636,0 1px 2px #012636;pointer-events:none}
+#airHint span{display:block;font-size:11px;color:var(--lime);letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+header{pointer-events:none}header button{pointer-events:auto}
+@media(max-width:1290px){#airHint{display:none}#timeline{top:13%;width:30vw}}
+@media(max-width:950px){#parkView{padding:11px 14px}#airBar button{font-size:12px;padding:0 11px}#airTools button{width:37px;height:37px}}
+@media(max-width:700px){#parkView{padding:0 12px;font-size:13px;gap:5px;height:37px}#parkView svg{display:none}#timeline{width:60vw;top:12%}}
+@media(max-width:435px){.brand{font-size:0;gap:0}.nav{gap:6px}}
+@media(max-width:660px){
+ #airBar{display:grid;grid-template-columns:42px 1fr 1fr 1fr;border-radius:26px;padding:7px;max-width:94vw;min-width:min(325px,94vw);bottom:25px}
+ #airBar .divider{display:none}#airBar button,#airBar #airRide{padding:0 9px;height:38px}
+ #airWave{grid-column:1/-1;justify-content:space-around}#airWave button{flex:1}
+ #airTools{flex-direction:row;top:calc(4vh + 51px);left:50%;transform:translateX(-50%);right:auto}
+}
+@media(orientation:landscape) and (max-height:610px){
+ #timeline{top:17%;width:27vw}#parkView{padding:8px 12px}
+ #airBar{display:flex;bottom:23px;gap:2px;min-width:0;padding:4px}#airBar button,#airBar #airRide{height:34px;padding:0 9px}#airBar .round{width:34px;padding:0}
+ #airTools{top:50%;left:auto;right:12px;bottom:auto;transform:translateY(-50%);flex-direction:column;padding:4px}#airTools button{height:34px;width:34px}
+}
+@media(max-width:570px) and (orientation:landscape){.brand{font-size:0}#airBar button,#airBar #airRide{font-size:11px;padding:0 6px}#airBar #angle{min-width:68px}#airBar #slow{min-width:47px}}
+</style>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+ <symbol id="scopeIcon" viewBox="0 0 24 24"><path d="M1 9h5l3-6 5 17 3-11h6M1 16h5m13 0h4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+<canvas id="scene"></canvas>
+<main>
+<div id="veil"></div>
+<div id="orbit" hidden></div>
+<div id="beacon" hidden></div>
+<div id="airHint" hidden><span>Park view</span>Drag to orbit &nbsp;&middot;&nbsp; Scroll to zoom</div>
+<div id="airTools" hidden role="group" aria-label="Park camera">
+ <button id="closer" title="Zoom in (+)" aria-label="Zoom in"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3"><path d="M3 12h18M12 3v18"/></svg></button>
+ <button id="fit" title="Fit park (F)" aria-label="Fit park"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+ <button id="farther" title="Zoom out (-)" aria-label="Zoom out"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3"><path d="M3 12h18"/></svg></button>
+</div>
+<div id="airBar" role="group" aria-label="View waves" hidden>
+ <div id="airWave" role="group" aria-label="Wave program"><button>Malibu 1</button><button>Turns 1</button><button>Barrel 2</button></div>
+ <i class="divider"></i>
+ <button id="freeze" class="round" title="Pause waves (P)" aria-label="Pause waves"><svg viewBox="0 0 24 24" fill="currentColor"><path id="freezeIcon" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+ <button id="slow" title="Playback speed" aria-label="Change playback speed">1&times;</button>
+ <button id="angle" title="Switch angle (T)">Top down</button>
+ <button id="airRide">Drop in</button>
+ <input id="airSeek" type="range" min="0" max="1000" value="0" aria-label="Scrub the wave set">
+</div>
+<header>
+<button class="brand" id="home" aria-label="First Reef wave menu"><svg viewBox="0 0 60 42"><path fill="currentColor" d="M0 36Q10 36 20 16C28-1 48-5 58 12Q39 1 35 19C33 30 44 36 57 35C44 42 30 39 25 26Q15 40 0 36Z"/><path fill="#dbff59" d="M14 39Q24 36 25 32Q29 38 36 40Z"/></svg>First Reef</button>
+<div class="nav">
+<button id="parkView" aria-label="Park view" aria-pressed="false" title="Park view (V)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M2 8l10-5 10 5-10 5zM2 12.5l10 5 10-5M2 17l10 5 10-5"/></svg><span id="parkLabel">Park view</span></button>
+<button id="camera" title="Change view (C)" aria-label="Change camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3Z"/></svg><span id="camlabel">Chase</span></button>
+<button class="round" id="inspect" title="Explore wave mechanics" aria-label="Explore wave mechanics"><svg><use href="#scopeIcon"/></svg></button>
+<button class="round" id="sound" title="Toggle surf audio (M)" aria-label="Toggle surf audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="sp" d="M16 9l6 6m0-6-6 6"/></svg></button>
+<button class="round" id="pause" hidden title="Pause (P)" aria-label="Pause"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="4"><path d="M8 5v14m8-14v14"/></svg></button>
+</div>
+</header>
+<section id="menu">
+<div id="choice"><button>Malibu 1</button><button class="on">Turns 1</button><button>Barrel 2</button></div>
+<h1 id="name">Turns 1</h1>
+<p id="goal"></p>
+<div class="stats"><div><b id="height"></b><span>Max height</span></div><div><b id="length"></b><span>Ride time</span></div><div><b id="style"></b><span>Wave style</span></div></div>
+<div class="opts"><button id="left" class="on">↙ &nbsp;Left reef</button><button id="right">Right reef&nbsp; ↘</button></div>
+<div class="row"><button id="play" class="action">Drop in<svg><use href="#arrow"/></svg></button><button class="ghost" id="watch">Watch a line</button></div>
+</section>
+<aside id="study"><div class="row"><span class="over">Wave profile</span><span class="sub">52 modules</span></div><canvas id="cut" width="460" height="195"></canvas><div class="row"><span class="sub" id="sect"></span><button id="open">Inspect<svg><use href="#arrow"/></svg></button></div></aside>
+<section id="timeline" hidden><div id="line" class="over"></div><div class="meter"><i id="bar"></i></div></section>
+<section id="status" hidden><div class="over" id="kind"></div><b id="number"></b><p id="tip"></p></section>
+<footer hidden><div id="inputs"><button data-key="KeyA"><kbd>A</kbd>Climb</button><button data-key="KeyD"><kbd>D</kbd>Drop</button><button data-key="KeyW"><kbd>W</kbd>Drive</button><button data-key="KeyS"><kbd>S</kbd>Stall</button><button data-key="Space"><kbd>Space</kbd>Tuck</button></div>
+<div class="row"><button id="retry">Retry</button><button id="leave">Menu</button></div></footer>
+<section id="end" hidden><div class="over" id="finish"></div><h1 id="heading"></h1>
+<div class="stats"><div><b id="score"></b><span>Score / 10</span></div><div><b id="turns"></b><span>Turns</span></div><div><b id="cover"></b><span>Under lip</span></div></div>
+<p id="recap"></p><div class="row"><button id="again" class="action">Ride again<svg><use href="#arrow"/></svg></button><button class="ghost" id="back">Wave menu</button></div>
+<a id="visit" target="_blank" rel="noopener noreferrer" hidden></a>
+</section>
+<div id="pauseBox" hidden><div><h2>Ride paused</h2><button class="action" id="resume">Resume</button> <button id="quit">Wave menu</button></div></div>
+<div id="lab" hidden role="dialog" aria-modal="true" aria-label="Wave mechanics"><article>
+<div class="row"><span class="over"><em>Wave mechanics</em> &nbsp;/&nbsp; 52 modules</span><button id="close">Close</button></div>
+<h2 id="labName"></h2><p id="explain"></p>
+<div id="scope"><canvas id="graph" width="1400" height="475"></canvas></div>
+<div class="row"><b id="phase"></b><span id="clock" class="sub"></span></div>
+<input type="range" id="seek" min="0" max="1000" value="0" aria-label="Inspect reference ride time">
+<p id="details"></p><p>Published specifications set the target height and duration. The floor, control sequence and ride line are illustrative. This is an independent concept.</p>
+<div class="row"><button id="preview" class="action">Watch a line</button><button id="cycle">Next wave →</button></div>
+</article></div>
+<div id="load">Preparing the lagoon…</div>
+</main>
+<script>/*BUNDLE*/</script></body></html>
